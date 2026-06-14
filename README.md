@@ -2,59 +2,38 @@
 
 A clean ChatGPT 5 port of a Claude Fable-style system prompt.
 
-This repository is a prompt-porting project. It converts a custom Claude/Fable-oriented system prompt into a ChatGPT/OpenAI-compatible structure. The goal is not a blind text swap. The goal is to preserve the useful assistant behavior while removing platform-specific assumptions that do not work in ChatGPT.
-
-## What this includes
-
-- A converted ChatGPT 5 system prompt
-- The original Fable-style source prompt
-- Conversion notes explaining what changed
-- A clean repo structure for tracking future revisions
-
-## Why this exists
-
-Large custom prompts often become tightly coupled to one provider's runtime. The original prompt contained Claude-specific identity language, Anthropic product references, `{antml:*}` tool syntax, artifact storage behavior, MCP app language, file-path assumptions, and search/tool instructions.
-
-Those rules do not directly transfer to ChatGPT. This project rewrites those sections into ChatGPT-compatible behavior while keeping the useful parts: clear tool-use policy, cautious web browsing, file handling, safety boundaries, tone rules, citation expectations, and structured assistant behavior.
-
-## Repository structure
-
-```text
-fable-to-chatgpt5-system-prompt/
-├── README.md
-├── LICENSE
-├── prompts/
-│   └── CHATGPT5-FABLE-CONVERTED-SYSTEM-PROMPT.mkd
-├── source/
-│   └── CLAUDE-FABLE-5.md
-├── docs/
-│   └── FABLE-TO-CHATGPT5-CONVERSION-NOTES.md
-└── .gitignore
-```
+This repository contains a converted ChatGPT 5-compatible system prompt and supporting conversion notes. It is designed as a compact prompt-porting repo with all files kept directly in the repository root.
 
 ## Files
 
-### `prompts/CHATGPT5-FABLE-CONVERTED-SYSTEM-PROMPT.mkd`
+```text
+.
+├── README.md
+├── CHATGPT5-FABLE-CONVERTED-SYSTEM-PROMPT.mkd
+└── FABLE-TO-CHATGPT5-CONVERSION-NOTES.md
+```
 
-The main converted system prompt. Use this as the ChatGPT 5-compatible version.
+## What this includes
 
-### `source/CLAUDE-FABLE-5.md`
+- `CHATGPT5-FABLE-CONVERTED-SYSTEM-PROMPT.mkd` — the main ChatGPT 5-compatible converted system prompt.
+- `FABLE-TO-CHATGPT5-CONVERSION-NOTES.md` — notes explaining what changed during the conversion.
+- `README.md` — this overview file.
 
-The original source prompt used as the input for conversion.
+## Why this exists
 
-### `docs/FABLE-TO-CHATGPT5-CONVERSION-NOTES.md`
+Large custom prompts often become tightly coupled to one provider's runtime. The original Fable-style prompt included Claude-specific identity language, Anthropic product references, `{antml:*}` tool syntax, artifact behavior, MCP app wording, file-path assumptions, and provider-specific search/tool instructions.
 
-Notes explaining the major translation decisions, including which Anthropic-specific sections were removed, renamed, or replaced.
+Those rules do not directly transfer to ChatGPT. This project rewrites the useful behavior into ChatGPT/OpenAI-compatible form while removing assumptions that only apply to Claude or Anthropic tooling.
 
 ## Conversion goals
 
 The conversion follows these principles:
 
 1. Preserve useful behavior rules.
-2. Remove false model identity claims.
+2. Remove false or platform-specific model identity claims.
 3. Replace Anthropic-only tool syntax with ChatGPT/OpenAI-compatible wording.
 4. Translate Claude artifact and file assumptions into ChatGPT-style file and tool behavior.
-5. Keep safety, citation, copyright, and browsing rules explicit.
+5. Keep safety, citation, copyright, browsing, and tool-use rules explicit.
 6. Avoid pretending both platforms expose the same runtime features.
 
 ## Notable translation areas
@@ -73,16 +52,14 @@ The conversion follows these principles:
 Copy the converted prompt from:
 
 ```text
-prompts/CHATGPT5-FABLE-CONVERTED-SYSTEM-PROMPT.mkd
+CHATGPT5-FABLE-CONVERTED-SYSTEM-PROMPT.mkd
 ```
 
 Then use it as a system prompt, developer prompt, custom GPT instruction base, or prompt-engineering reference.
 
-## Recommended first commit
+## Suggested repo description
 
-```text
-chore: initialize ChatGPT 5 prompt conversion repo
-```
+A ChatGPT 5-compatible rewrite of a Claude Fable-style custom system prompt.
 
 ## Suggested topics
 
@@ -101,6 +78,12 @@ agent-prompts
 developer-prompts
 ```
 
+## Recommended first commit
+
+```text
+chore: initialize ChatGPT 5 prompt conversion repo
+```
+
 ## Disclaimer
 
 This project is an independent prompt conversion. It is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, Claude, or ChatGPT.
@@ -109,4 +92,4 @@ The prompt may need additional editing depending on the exact environment where 
 
 ## License
 
-MIT License, unless you choose a different license.
+No license is included by default. Add one if you want to define reuse, modification, or redistribution terms.
